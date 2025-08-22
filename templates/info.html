@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Price Details</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      width: 400px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeInUp 0.7s ease-in-out;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .info {
+      text-align: left;
+      margin: 15px 0;
+      line-height: 1.8;
+    }
+
+    .info span {
+      font-weight: 600;
+      color: #2575fc;
+    }
+
+    .price {
+      margin-top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #6a11cb;
+      animation: pulse 1.5s infinite;
+    }
+
+    .back-btn {
+      margin-top: 25px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(37,117,252,0.4);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🏠 House Price Details</h2>
+    <div class="info">
+      <p><span>BHK:</span> {{dic.bhk}}</p>
+      <p><span>City:</span> {{dic.city}}</p>
+      <p><span>Bathrooms:</span> {{dic.bathroom}}</p>
+      <p><span>Balconies:</span> {{dic.balcony}}</p>
+      <p><span>Status:</span> {{dic.status}}</p>
+    </div>
+    <div class="price">Estimated Price: ₹ {{dic.price}}</div>
+
+    <!-- ✅ Back button -->
+    <button class="back-btn" onclick="history.back()">⬅ Back</button>
+  </div>
+</body>
+</html>
+
